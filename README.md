@@ -13,6 +13,7 @@ The paper PDF and manuscript source are not included.
 | Path | Paper content |
 | --- | --- |
 | `blindresearch.ipynb` | Vision depth-grid analysis and k-Wave tFUS simulation |
+| `data/videos/blindtestvid.mp4` | Indoor clip supplied for the Stage 1/1.1 analyses |
 | `data/stage1_metrics.csv` | Stage 1 CPU relative-depth frame metrics |
 | `data/stage1_1_metrics.csv` | Stage 1.1 GPU metric-depth frame metrics |
 | `data/stage2_tfus_metrics.csv` | Stage 2 steering, transmission, and focal-width metrics |
@@ -24,16 +25,15 @@ The paper PDF and manuscript source are not included.
 ## Reproducing the analyses
 
 Open `blindresearch.ipynb` from the repository root in Jupyter or Colab. The
-Stage 1 and Stage 1.1 video-processing cells require an indoor walking video;
-the source video is not included. Stage 1.1 requires a CUDA-capable GPU and
+Stage 1 and Stage 1.1 video-processing cells use
+`data/videos/blindtestvid.mp4`. Stage 1.1 requires a CUDA-capable GPU and
 downloads the Hugging Face metric-depth model. The Stage 2 section requires
 `k-wave-python` and its supported simulation backend. Running the notebook
 generates the corresponding CSVs under `data/` and the Stage 2 map under
 `figures/`.
 
-The committed CSVs and figures are the artifacts reported in the paper. They
-are not a substitute for the omitted source video, environment/version
-specification, or a fresh execution of the notebook.
+The committed CSVs and figures are the artifacts reported in the paper. Fresh
+execution may produce different timings depending on the runtime and hardware.
 
 ## Paper/repository alignment
 
@@ -58,6 +58,8 @@ specification, or a fresh execution of the notebook.
   Verify author names, venue, year, pages, and DOI or stable URL before submission.
 - Report the source-video provenance/license and exact runtime/model versions,
   even if the video itself cannot be redistributed.
+- Confirm the clip may be shared publicly and that any people, voices, or
+  identifying details in it are cleared for release.
 
 ![ESP32 and 3x3 LED proxy in the Wokwi simulation](figures/esppic.PNG)
 
